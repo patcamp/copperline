@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+body {
+  @apply bg-canvas text-ink antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Money is always tabular so columns of figures align. */
+.num { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold
+           transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+           focus-visible:outline-green disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary { @apply btn bg-green text-white hover:bg-green-deep; }
+  .btn-secondary { @apply btn bg-white text-ink border border-line hover:border-ink-faint; }
+  .btn-danger { @apply btn bg-white text-danger border border-danger/30 hover:bg-danger-tint; }
+
+  .card { @apply bg-white rounded-card border border-line shadow-card; }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink
+           placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-green/30 focus:border-green;
+  }
+  .label { @apply block text-xs font-semibold uppercase tracking-wide text-ink-faint mb-1.5; }
+
+  .th { @apply px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-ink-faint; }
+  .td { @apply px-4 py-3 text-sm border-t border-line; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

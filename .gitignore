@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+tokens.json
+invoices.json
+*.tsbuildinfo
+.DS_Store
+.vercel
